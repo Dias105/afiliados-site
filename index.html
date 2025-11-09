@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Links de Afiliado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff6f00, #ffca28);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6f00;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e65100;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Afiliados Fácil 🔗</h1>
+    <p>Cole seu link da Shopee ou Mercado Livre:</p>
+    <input type="text" id="originalLink" placeholder="Cole o link aqui...">
+    <button onclick="gerarAfiliado()">Gerar link de afiliado</button>
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <footer>
+    © 2025 - Seu nome | Desenvolvido para afiliados Shopee & Mercado Livre
+  </footer>
+
+  <script>
+    function gerarAfiliado() {
+      const link = document.getElementById("originalLink").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      if (!link) {
+        resultado.innerHTML = "⚠️ Cole um link válido primeiro!";
+        return;
+      }
+
+      let linkAfiliado = "";
+
+      if (link.includes("shopee")) {
+        // Substitua SEU_ID_SHOPEE pelo seu código de afiliado real da Shopee Partners
+        linkAfiliado = `https://shope.ee/${btoa(link)}?affiliate_id=SEU_ID_SHOPEE`;
+      } else if (link.includes("mercadolivre") || link.includes("mercadolibre")) {
+        // Substitua SEU_ID_ML pelo seu código de afiliado do Mercado Livre Ads
+        linkAfiliado = `https://mercadolivre.com.br/afiliado?url=${encodeURIComponent(link)}&id=SEU_ID_ML`;
+      } else {
+        resultado.innerHTML = "🚫 Link não reconhecido. Use Shopee ou Mercado Livre.";
+        return;
+      }
+
+      resultado.innerHTML = `
+        ✅ Seu link de afiliado:<br>
+        <a href="${linkAfiliado}" target="_blank">${linkAfiliado}</a>
+      `;
+    }
+  </script>
+</body>
+</html>
